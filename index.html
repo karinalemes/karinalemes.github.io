@@ -200,6 +200,15 @@ p,li,dd{text-wrap:pretty}
 .page h3{font:400 clamp(28px,3vw,38px)/1.12 var(--fh);margin-top:8px}
 .page p{margin:14px 0 0}
 .read{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:10px 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
+.open.leit{max-width:640px;margin-left:auto;margin-right:auto;grid-template-columns:minmax(0,180px) minmax(0,1fr)}
+.open.leit .cover{min-height:0;padding:22px 20px;gap:8px;justify-content:flex-end}
+.open.leit .cover .ct{font-size:21px}
+.open.leit .cover .ca{font-size:14px}
+.open.leit .cover small{margin-top:4px}
+.open.leit .page{padding:22px 56px 24px 26px}
+.open.leit .page h3{font-size:clamp(24px,2.4vw,30px)}
+.open.leit .page p{margin-top:10px;line-height:1.6}
+@media(max-width:560px){.open.leit{grid-template-columns:minmax(0,1fr)}.open.leit .cover{padding:18px 20px}}
 .close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--sand);color:var(--ink);font-size:20px;line-height:1}
 .prov{font-size:12px;color:var(--soft);margin-top:14px}
 @media(max-width:700px){.xtra{display:none}.mug{margin-left:auto}.row{height:240px}.open{grid-template-columns:minmax(0,1fr)}.cover{min-height:220px}.page{border-left:0;border-top:1px solid var(--line)}.plant{display:none}}
@@ -562,7 +571,7 @@ const BOOKS=[
 
 const openEl=document.getElementById("open"),ocover=document.getElementById("ocover");let openTreat=null;
 function openBook(B){ST.books[B.id]=(ST.books[B.id]||0)+1;openId=B.id;opened[B.id]=1;
- ocover.style.setProperty("--c",B.c);ocover.innerHTML="";const fg=document.createElement("figure"),im=document.createElement("img");im.src=B.img;im.alt=B.alt;fg.appendChild(im);const sm=document.createElement("small");sm.textContent="Karina Silva, no Medium";ocover.append(fg,sm);document.getElementById("olink").href=B.url;document.getElementById("olink").style.display="";
+ ocover.style.setProperty("--c",B.c);ocover.innerHTML="";const fg=document.createElement("figure"),im=document.createElement("img");im.src=B.img;im.alt=B.alt;fg.appendChild(im);const sm=document.createElement("small");sm.textContent="Karina Silva, no Medium";ocover.append(fg,sm);document.getElementById("olink").href=B.url;document.getElementById("olink").style.display="";openEl.classList.remove("leit");
  document.getElementById("odate").textContent=B.date;document.getElementById("otitle").textContent=B.title;document.getElementById("otext").textContent=B.text;
  openEl.hidden=false;if(openTreat){openTreat.remove();openTreat=null}
  if(B.treat&&!ST["got_"+B.id]){const t=document.createElement("button");t.className="treat";t.dataset.kind=B.treat;t.style.cssText="right:18px;bottom:16px";t.setAttribute("aria-label","Petisco marcando a página");openEl.querySelector(".page").appendChild(t);openTreat=t;bindTreat(t,"Um peixinho marcando a página! Me dá.");t.addEventListener("click",()=>ST["got_"+B.id]=1)}
@@ -578,7 +587,7 @@ function openLeitura(id){const L=LEITURA[id];ST.books[id]=(ST.books[id]||0)+1;op
  ocover.style.setProperty("--c",L.c);ocover.innerHTML="";
  const ct=document.createElement("div");ct.className="ct";ct.textContent=L.title;const ca=document.createElement("div");ca.className="ca";ca.textContent=L.author;const sm=document.createElement("small");sm.textContent=L.kind;ocover.append(ct,ca,sm);
  document.getElementById("odate").textContent=L.kind;document.getElementById("otitle").textContent=L.title;document.getElementById("otext").textContent=L.author+". "+L.line;
- document.getElementById("olink").style.display="none";openEl.hidden=false;if(openTreat){openTreat.remove();openTreat=null}
+ document.getElementById("olink").style.display="none";openEl.classList.add("leit");openEl.hidden=false;if(openTreat){openTreat.remove();openTreat=null}
  say(mimi,id==="hooks"?"Esse ela está lendo agora. Não pode perder a página.":"Esse ela recomenda. Eu recomendo dormir em cima.");
  openEl.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"})}
 sbooks.filter(b=>b.kind==="leitura").forEach(b=>{const L=LEITURA[b.id];const btn=shit("Ver leitura: "+L.title,()=>[b.x-2,b.base-b.h-8,b.w+4,b.h+8],()=>openLeitura(b.id));btn.addEventListener("mouseenter",()=>hoverId=b.id);btn.addEventListener("mouseleave",()=>hoverId=null);btn.addEventListener("focus",()=>hoverId=b.id);btn.addEventListener("blur",()=>hoverId=null)});
