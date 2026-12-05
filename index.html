@@ -266,6 +266,61 @@ p,li,dd{text-wrap:pretty}
 .contact{position:relative;margin-top:30px;font-size:15px;color:var(--soft);padding-right:40px}
 @media(max-width:820px){.notesec{grid-template-columns:minmax(0,1fr)}.desk{position:static;flex-direction:row;flex-wrap:wrap;justify-content:center}.stamps{max-width:240px}.csd{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.tlstick{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;display:flex;flex-direction:column}
+.tlscene{position:relative;margin-top:clamp(8px,2vw,24px)}
+.tlview{position:relative;flex:1;min-height:440px}
+.tltrack{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.tltrack svg{position:absolute;left:0;top:0;overflow:visible}
+.tlground{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round}
+.tlpaw{position:absolute;width:15px;height:16px;margin:-8px 0 0 -7px;opacity:0;transition:opacity .25s;image-rendering:pixelated}
+.tlpaw.on{opacity:.8}
+.tlstop{position:absolute;width:0;height:0;--tw:clamp(230px,21vw,268px)}
+@media (max-width:700px){.tlstop{--tw:min(250px,calc(100vw - 56px))}}
+.tlpin{position:absolute;left:-9px;top:-9px;width:18px;height:18px;background:var(--bg);box-shadow:0 0 0 3px var(--dark);transition:background .3s}
+.tlstop.on .tlpin{background:var(--acc)}
+.tlyear{position:absolute;left:0;transform:translateX(-50%);top:16px;font:400 19px/1 "Patrick Hand",cursive;color:var(--soft);white-space:nowrap}
+.tlstop.down .tlyear{top:auto;bottom:16px}
+.tlticket{position:absolute;left:0;margin-left:calc(var(--tw)/-2);width:var(--tw);background:#fffdf8;padding:18px 20px 16px;border-radius:3px;box-shadow:0 0 0 1px var(--line),0 14px 22px -16px rgba(90,60,30,.55);opacity:.28;transform:translateY(var(--dy)) rotate(0deg);transition:opacity .45s,transform .55s cubic-bezier(.3,1.5,.5,1)}
+.tlstop.up .tlticket{bottom:72px;--dy:10px}
+.tlstop.down .tlticket{top:52px;--dy:-10px}
+.tlstop.on .tlticket{opacity:1;transform:translateY(0) rotate(var(--rot))}
+.tlticket:before{content:"";position:absolute;left:50%;top:-10px;width:72px;height:20px;margin-left:-36px;background:rgba(207,214,196,.85);transform:rotate(-3deg)}
+.tlstem{position:absolute;left:-1px;width:2px;background:repeating-linear-gradient(var(--dark) 0 4px,transparent 4px 8px);opacity:.35}
+.tlstop.up .tlstem{bottom:12px;height:60px}
+.tlstop.down .tlstem{top:12px;height:40px}
+.tlticket h3{font:600 23px/1.12 var(--fh);margin:0;letter-spacing:-.01em}
+.tlticket .org{margin:6px 0 0;font-weight:700;color:var(--acc);font-size:15px}
+.tlticket .per{margin:4px 0 0;color:var(--soft);font-size:14px}
+.tlnow{display:inline-block;margin-left:6px;padding:1px 7px;background:var(--sage);color:var(--acc2);border-radius:3px;font:600 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
+.tlcat{position:absolute;width:54px;height:51px;z-index:4}
+.tlbub{position:absolute;z-index:5;border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M2 1h8v1h1v8h-1v1H2v-1H1V2h1z'/%3E%3Cpath fill='%233b2f27' d='M2 0h8v1H2zM2 11h8v1H2zM0 2h1v8H0zM11 2h1v8h-1zM1 1h1v1H1zM10 1h1v1h-1zM1 10h1v1H1zM10 10h1v1h-1z'/%3E%3C/svg%3E") 4 fill / 12px / 0 stretch;padding:2px 6px;font:400 15px/1.35 "Pixelify Sans",monospace;color:#3b2f27;width:max-content;max-width:220px;opacity:0;transition:opacity .25s;pointer-events:none;filter:drop-shadow(3px 3px 0 rgba(59,47,39,.18))}
+.tlbub.on{opacity:1}
+.tlfoot{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:clamp(16px,3vh,28px) 0 0;position:relative;z-index:3}
+.tlbtn{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:#fff;font:700 15px var(--fb);text-decoration:none}
+.tlbtn.line{background:transparent;color:var(--acc)}
+.tlbtn:hover{filter:brightness(1.08)}
+.tlprog{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:400 16px "Patrick Hand",cursive;color:var(--soft);transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){.tlticket,.tlpaw{transition:none}}
+</style>
+<section class="band" data-track="experiencia" id="experiencia">
+ <div class="wrap">
+  <div class="center"><h2>Por onde andei<span class="spot"></span></h2>
+   <p class="lead">A trilha da minha carreira, em ordem. Role para a Mimi seguir cada parada.</p></div>
+  <div class="tlscene" id="tlScene">
+   <div class="tlstick">
+    <div class="tlview" id="tlView">
+     <div class="tltrack" id="tlTrack"><svg id="tlSvg"></svg></div>
+     <div class="tlprog" id="tlProg">role para baixo ↓</div>
+    </div>
+    <div class="tlfoot">
+     <a class="tlbtn" href="#" onclick="return false" title="currículo ainda não disponível">Baixar currículo (PDF)</a>
+     <a class="tlbtn line" href="https://www.linkedin.com/in/klgsilva/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 <section class="band" data-track="anotacoes" id="anotacoes">
  <div class="wrap">
   <h2>As anotações da Mimi<span class="spot"></span></h2>
@@ -386,8 +441,8 @@ function fitName(){big.style.fontSize="100px";const w=big.firstChild.getBounding
 
 /* ---------- observação ---------- */
 const ST={arrive:new Date(),time:{},active:"inicio",helps:0,pulls:0,woodClicks:0,found:0,firstFind:null,fedFirst:null,fed:{mimi:0,simba:0},clicks:{mimi:0,simba:0},inv:{fish:0,cookie:0},books:{},path:[],peeks:0};
-const NAMES={inicio:"na oficina da escultura",projetos:"nos projetos",textos:"na estante de textos",anotacoes:"nas anotações"};
-const SHORT={inicio:"Oficina",projetos:"Projetos",textos:"Estante",anotacoes:"Anotações"};
+const NAMES={inicio:"na oficina da escultura",projetos:"nos projetos",textos:"na estante de textos",experiencia:"por onde andei",anotacoes:"nas anotações"};
+const SHORT={inicio:"Oficina",projetos:"Projetos",textos:"Estante",experiencia:"Trajetória",anotacoes:"Anotações"};
 const secs=[...document.querySelectorAll("[data-track]")],vis={};
 const io=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.dataset.track]=e.intersectionRect.height);let best=null,bh=-1;for(const k in vis)if(vis[k]>bh){bh=vis[k];best=k}if(best)ST.active=best},{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
 secs.forEach(s=>io.observe(s));
@@ -436,6 +491,7 @@ function mkPet(k,label){const b=document.createElement("button");b.className="pe
 const mimi=mkPet("mimi","Mimi, a gata siamesa"),simba=mkPet("simba","Simba, o gato laranja"),pets=[mimi,simba];
 const SECT={projetos:["Os bastidores dos projetos escondem coisas boas.","Psiu: eu fico menos ranzinza com peixinho."],
  textos:["Ela também escreve. Puxe um livro da estante.",null],
+ experiencia:["Datas conferidas. Nenhuma foi inventada.",null],
  anotacoes:["Chegamos. Quer ver o que eu anotei?","Ela anotou até quanto você coçou a minha cabeça. Nada."]};
 const MOOD={
  simba:{idle:[["Hmpf.","Não fala comigo sem petisco.","Eu só julgo."],["Ainda estou de olho em você.","Tolerável."],["Tem mais petisco? Pergunto por um amigo.","Você pode ficar."],["Você é minha pessoa favorita agora. Não conta pra Karina."]],
@@ -872,5 +928,92 @@ requestAnimationFrame(tick);
 }
 
 </script>
+<script>
+/* linha do tempo com patinhas: roda depois dos gatos principais */
+(function(){
+ const JOBS=[
+  {year:"2023",role:"Estagiária de desenvolvimento",org:"Bosch Digital",per:"abr. 2023 – set. 2024"},
+  {year:"2024",role:"Estagiária de design",org:"Venturus",per:"out. 2024 – jul. 2025"},
+  {year:"2025",role:"UX/UI Designer Jr.",org:"Venturus",per:"jul. 2025 – hoje",now:true}
+ ];
+ const scene=document.getElementById("tlScene"),view=document.getElementById("tlView"),track=document.getElementById("tlTrack"),svg=document.getElementById("tlSvg"),prog=document.getElementById("tlProg");
+ if(!scene||!view||typeof CF==="undefined"||typeof blit!=="function")return;
+ const PAWROWS=["....ooo.ooo....","....ooo.ooo....","oo..ooo.ooo..oo","ooo.ooo.ooo.ooo","ooo.ooo.ooo.ooo","ooo.ooo.ooo.ooo","ooo..oo.oo..ooo",".oo.........oo.","...ooooooooo...","..ooooooooooo..",".ooooooooooooo.",".ooooooooooooo.",".ooooooooooooo.","..ooooooooooo..","...ooooooooo...","....ooooooo...."];
+ let pawSrc=null;
+ function tlPawURL(){if(pawSrc)return pawSrc;const cv=document.createElement("canvas");cv.width=15;cv.height=16;const c=cv.getContext("2d");
+  PAWROWS.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch===".")return;c.fillStyle="#9b7448";c.fillRect(i,j,1,1)}));return pawSrc=cv.toDataURL()}
+ const NS="http://www.w3.org/2000/svg";
+ const mk=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e};
+ const cM=document.createElement("canvas"),cS=document.createElement("canvas");
+ [cM,cS].forEach(c=>{c.width=54;c.height=51;c.className="tlcat"});
+ const bM=document.createElement("div"),bS=document.createElement("div");
+ bM.className="tlbub";bS.className="tlbub";
+ track.append(cM,cS,bM,bS);
+ let path,L=0,stops=[],paws=[],W=0,H=0,trackW=0,endD=0,lastD=-1,step=0,dir=1;
+
+ function build(){
+  track.querySelectorAll(".tlstop,.tlpaw").forEach(n=>n.remove());svg.innerHTML="";
+  W=view.clientWidth;H=view.clientHeight;
+  const mob=W<700;
+  const S=mob?Math.max(300,W*.95):Math.min(460,Math.max(330,W*.3));
+  const x0=mob?W/2+40:Math.max(110,(W-S*(JOBS.length-1))/2-S*.15);
+  const mid=H*.5,amp=Math.min(80,H*.13);
+  const pts=[{x:-40,y:mid}];
+  JOBS.forEach((j,i)=>pts.push({x:x0+i*S,y:mid+(i%2?-amp:amp)}));
+  const last=pts[pts.length-1];
+  pts.push({x:last.x+(mob?230:300),y:mid+amp*.6});
+  trackW=Math.max(W,last.x+(mob?W/2+40:340));
+  track.style.width=trackW+"px";svg.setAttribute("width",trackW);svg.setAttribute("height",H);
+  let d=`M${pts[0].x},${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],k=(b.x-a.x)*.5;d+=` C${a.x+k},${a.y} ${b.x-k},${b.y} ${b.x},${b.y}`}
+  svg.appendChild(mk("path",{d,class:"tlground"}));
+  path=mk("path",{d,fill:"none"});svg.appendChild(path);
+  L=path.getTotalLength();
+  stops=JOBS.map((j,i)=>{const p=pts[i+1];let lo=0,hi=L;for(let n=0;n<30;n++){const m=(lo+hi)/2;path.getPointAtLength(m).x<p.x?lo=m:hi=m}
+   const s=document.createElement("div");s.className="tlstop "+(i%2?"down":"up");s.style.left=p.x+"px";s.style.top=p.y+"px";
+   const rot=[-1.6,1.2,-.8][i%3];
+   s.innerHTML=`<span class="tlstem"></span><span class="tlpin"></span><span class="tlyear">${j.year}</span><div class="tlticket" style="--rot:${rot}deg"><h3>${j.role}${j.now?'<span class="tlnow">atual</span>':""}</h3><p class="org">${j.org}</p><p class="per">${j.per}</p></div>`;
+   track.appendChild(s);return {el:s,d:lo}});
+  paws=[];let side=1;
+  for(let t=30;t<L-40;t+=34){if(stops.some(s=>Math.abs(s.d-t)<26))continue;
+   const p=path.getPointAtLength(t),q=path.getPointAtLength(t+1),a=Math.atan2(q.y-p.y,q.x-p.x);
+   const nx=-Math.sin(a)*7*side,ny=Math.cos(a)*7*side;side=-side;
+   const im=document.createElement("img");im.src=tlPawURL();im.className="tlpaw";im.alt="";
+   im.style.left=(p.x+nx)+"px";im.style.top=(p.y+ny)+"px";im.style.transform=`rotate(${a+Math.PI/2}rad)`;
+   track.appendChild(im);paws.push({el:im,d:t})}
+  endD=L-140;
+  scene.style.height=(window.innerHeight+Math.max(900,L*1.15))+"px";
+  update(true);
+ }
+
+ function update(force){
+  const r=scene.getBoundingClientRect(),total=scene.offsetHeight-window.innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  const dist=40+(endD-40)*p;
+  const pt=path.getPointAtLength(dist);
+  if(lastD>=0&&Math.abs(dist-lastD)>.5){dir=dist>lastD?1:-1;step+=Math.abs(dist-lastD)}
+  const moving=!force&&lastD>=0&&Math.abs(dist-lastD)>.5;lastD=dist;
+  const cam=Math.min(Math.max(0,pt.x-W*(W<700?.5:.42)),Math.max(0,trackW-W));
+  track.style.transform=`translateX(${-cam}px)`;
+  cM.style.left=(pt.x-27)+"px";cM.style.top=(pt.y-47)+"px";
+  const fr=moving?["walk1","walk0","walk3","walk0"][Math.floor(step/14)%4]:"sit";
+  blit(cM,CF.mimi[fr],dir<0);
+  paws.forEach(w=>w.el.classList.toggle("on",w.d<dist-24));
+  stops.forEach(s=>s.el.classList.toggle("on",dist>=s.d-30));
+  const arrived=p>.985;
+  const sp=path.getPointAtLength(L-55);
+  cS.style.left=(sp.x-27)+"px";cS.style.top=(sp.y-47)+"px";
+  blit(cS,CF.simba[arrived?"happy":"sit"],true);
+  const say=(b,text,x,y)=>{b.textContent=text;b.classList.add("on");b.style.left=Math.max(cam+8,Math.min(cam+W-b.offsetWidth-8,x-b.offsetWidth/2))+"px";b.style.top=(y-b.offsetHeight)+"px"};
+  if(p<.03)say(bM,"Vem comigo.",pt.x,pt.y-54);else bM.classList.remove("on");
+  if(arrived){say(bS,"Chegaram no hoje.",sp.x,sp.y);bS.style.top=(sp.y+14)+"px"}else bS.classList.remove("on");
+  prog.style.opacity=p>.02?0:1;
+ }
+ addEventListener("scroll",()=>update(),{passive:true});
+ addEventListener("resize",build);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);else build();
+})();
+</script>
+
 </body>
 </html>
